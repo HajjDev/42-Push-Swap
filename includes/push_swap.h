@@ -6,7 +6,7 @@
 /*   By: cel-hajj <cel-hajj@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/25 19:04:23 by cel-hajj          #+#    #+#             */
-/*   Updated: 2026/01/25 23:26:38 by cel-hajj         ###   ########.fr       */
+/*   Updated: 2026/01/25 23:57:44 by cel-hajj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,7 @@ t_stack	*get_last_element(t_stack *stack);
 /* **************** */
 
 void	swap_stack(t_stack **stack);
+void	push_stack(t_stack **stack_a, t_stack **stack_b, char *target_stack);
 void	rotate_stack(t_stack **stack);
 void	rrotate_stack(t_stack **stack);
 

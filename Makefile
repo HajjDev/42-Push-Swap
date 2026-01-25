@@ -6,13 +6,14 @@
 #    By: cel-hajj <cel-hajj@student.42belgium.be    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/25 21:23:42 by cel-hajj          #+#    #+#              #
-#    Updated: 2026/01/25 21:45:36 by cel-hajj         ###   ########.fr        #
+#    Updated: 2026/01/25 23:59:09 by cel-hajj         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = push_swap
 
-SRCS = srcs/argument_parsing.c srcs/memory_management.c srcs/push_swap.c srcs/stack_operations.c 
+SRCS = srcs/argument_parsing.c srcs/greedy_sort.c srcs/memory_management.c srcs/push_swap.c \
+    srcs/stack_operations.c srcs/stack_utils.c
 INCLUDES = includes
 OBJS = ${SRCS:.c=.o}
 

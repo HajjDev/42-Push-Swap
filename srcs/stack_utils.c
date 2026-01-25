@@ -6,7 +6,7 @@
 /*   By: cel-hajj <cel-hajj@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/25 20:41:02 by cel-hajj          #+#    #+#             */
-/*   Updated: 2026/01/25 23:19:13 by cel-hajj         ###   ########.fr       */
+/*   Updated: 2026/01/25 23:59:33 by cel-hajj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@ t_stack	*create_element(int cost, int index, int value)
 	new_element = (t_stack *)malloc(sizeof(t_stack));
 	if (!new_element)
 		return (NULL);
-	new_element->cost = 0;
-	new_element->index = 0;
+	new_element->cost = cost;
+	new_element->index = index;
 	new_element->next = NULL;
 	new_element->value = value;
 	new_element->target = NULL;
