@@ -6,7 +6,7 @@
 /*   By: cel-hajj <cel-hajj@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/25 19:04:23 by cel-hajj          #+#    #+#             */
-/*   Updated: 2026/01/25 23:57:44 by cel-hajj         ###   ########.fr       */
+/*   Updated: 2026/01/27 00:34:40 by cel-hajj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ typedef struct s_stack
 	int				value;
 	int				index;
 	int				cost;
+	int				above_median;
 	struct s_stack	*target;
 	struct s_stack	*next;
 	struct s_stack	*prev;
@@ -58,14 +59,40 @@ t_stack	*create_element(int cost, int index, int value);
 t_stack	*add_to_stack(t_stack **stack, t_stack *element);
 int		check_stack_duplicates(t_stack *stack);
 t_stack	*get_last_element(t_stack *stack);
+int		get_stack_size(t_stack *stack);
+t_stack	*find_min_stack(t_stack *stack);
+void	move_min_to_top(t_stack **stack);
+int		is_stack_sorted(t_stack **stack);
 
-/* **************** */
-/* Stack operations */
-/* **************** */
+/* ***************************** */
+/* Stack operations And Wrappers */
+/* ***************************** */
 
 void	swap_stack(t_stack **stack);
 void	push_stack(t_stack **stack_a, t_stack **stack_b, char *target_stack);
 void	rotate_stack(t_stack **stack);
 void	rrotate_stack(t_stack **stack);
+void	sa(t_stack **stack_a, int print);
+void	sb(t_stack **stack_b, int print);
+void	ss(t_stack **stack_a, t_stack **stack_b, int print);
+void	pa(t_stack **stack_a, t_stack **stack_b, int print);
+void	pb(t_stack **stack_a, t_stack **stack_b, int print);
+void	ra(t_stack **stack_a, int print);
+void	rb(t_stack **stack_b, int print);
+void	rr(t_stack **stack_a, t_stack **stack_b, int print);
+void	rra(t_stack **stack_a, int print);
+void	rrb(t_stack **stack_b, int print);
+void	rrr(t_stack **stack_a, t_stack **stack_b, int print);
+
+/* ************************************** */
+/* Sorting Algorithm And Helper Functions */
+/* ************************************** */
+
+void	push_swap(t_stack **stack_a, t_stack **stack_b);
+void	reorder_indexes(t_stack **stack);
+void	set_targets_b(t_stack **stack_a, t_stack **stack_b);
+void	calculate_cost(t_stack **stack_a, t_stack **stack_b);
+void	move_min_to_top(t_stack **stack);
+void	move_node(t_stack **stack_a, t_stack **stack_b);
 
 #endif

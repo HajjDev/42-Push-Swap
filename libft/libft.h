@@ -6,7 +6,7 @@
 /*   By: cel-hajj <cel-hajj@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 21:28:10 by cel-hajj          #+#    #+#             */
-/*   Updated: 2026/01/25 20:35:29 by cel-hajj         ###   ########.fr       */
+/*   Updated: 2026/01/27 00:31:33 by cel-hajj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ int			ft_isascii(int c);
 int			ft_isprint(int c);
 int			ft_toupper(int c);
 int			ft_tolower(int c);
+int			ft_max(int a, int b);
 
 /* ******************************** */
 /* Strings And Strings Manipulation */

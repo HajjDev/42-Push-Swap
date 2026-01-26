@@ -6,7 +6,7 @@
 /*   By: cel-hajj <cel-hajj@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/25 20:41:02 by cel-hajj          #+#    #+#             */
-/*   Updated: 2026/01/25 23:59:33 by cel-hajj         ###   ########.fr       */
+/*   Updated: 2026/01/26 20:33:58 by cel-hajj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,4 +65,17 @@ int	check_stack_duplicates(t_stack *stack)
 		stack = stack->next;
 	}
 	return (0);
+}
+
+int	get_stack_size(t_stack *stack)
+{
+	int	length;
+
+	length = 0;
+	while (stack)
+	{
+		stack = stack->next;
+		length++;
+	}
+	return (length);
 }

@@ -6,15 +6,17 @@
 #    By: cel-hajj <cel-hajj@student.42belgium.be    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/25 21:23:42 by cel-hajj          #+#    #+#              #
-#    Updated: 2026/01/25 23:59:09 by cel-hajj         ###   ########.fr        #
+#    Updated: 2026/01/27 00:46:10 by cel-hajj         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = push_swap
 
-SRCS = srcs/argument_parsing.c srcs/greedy_sort.c srcs/memory_management.c srcs/push_swap.c \
-    srcs/stack_operations.c srcs/stack_utils.c
-INCLUDES = includes
+SRCS = ./argument_parsing.c ./main.c ./memory_management.c ./push_swap_utils.c \
+    ./push_swap.c ./push_wrappers.c ./rotate_wrappers.c ./rrotate_wrappers.c \
+    ./stack_operations.c ./stack_utils.c ./swap_wrappers.c ./push_swap_utils2.c \
+    ./stack_utils2.c
+INCLUDES = push_swap.h
 OBJS = ${SRCS:.c=.o}
 
 LIBFTDIR = libft
@@ -34,10 +36,11 @@ LIBFT_SRCS = $(LIBFTDIR)/ft_atoi.c $(LIBFTDIR)/ft_bzero.c $(LIBFTDIR)/ft_calloc.
     $(LIBFTDIR)/ft_strlcat.c $(LIBFTDIR)/ft_lstnew.c $(LIBFTDIR)/ft_lstadd_front.c $(LIBFTDIR)/ft_lstsize.c \
     $(LIBFTDIR)/ft_lstlast.c $(LIBFTDIR)/ft_lstadd_back.c $(LIBFTDIR)/ft_lstdelone.c \
     $(LIBFTDIR)/ft_lstclear.c $(LIBFTDIR)/ft_lstiter.c $(LIBFTDIR)/ft_lstmap.c \
-	$(LIBFTDIR)/ft_atol_and_error.c $(LIBFTDIR)/ft_arraysize.c $(LIBFTDIR)/ft_free_array.c
+	$(LIBFTDIR)/ft_atol_and_error.c $(LIBFTDIR)/ft_arraysize.c $(LIBFTDIR)/ft_free_array.c \
+    $(LIBFTDIR)/ft_max.c
 
 LIBFT_HEADERS = $(LIBFTDIR)/libft.h
-HEADERS = $(INCLUDES)/push_swap.h $(LIBFT_HEADERS)
+HEADERS = push_swap.h $(LIBFT_HEADERS)
 
 CFLAGS = -Wall -Wextra -Werror
 CC = cc
