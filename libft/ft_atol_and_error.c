@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atol_and_error.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cel-hajj <cel-hajj@student.42belgium.be    +#+  +:+       +#+        */
+/*   By: cel-hajj <cel-hajj@student.42belgium.be>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 22:35:10 by cel-hajj          #+#    #+#             */
-/*   Updated: 2026/01/25 21:49:33 by cel-hajj         ###   ########.fr       */
+/*   Updated: 2026/01/27 16:26:35 by cel-hajj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 long	ft_atol_and_error(const char *str, int *error)
 {
-	int		i;
-	long	number;
-	int		sign;
+	int			i;
+	long long	number;
+	int			sign;
 
 	i = 0;
 	number = 0;
@@ -36,7 +36,7 @@ long	ft_atol_and_error(const char *str, int *error)
 		number = number * 10 + (str[i] - '0');
 		i++;
 	}
-	if (number > INT_MAX || number < INT_MIN || str[i] != '\0')
+	if (number * sign > INT_MAX || number * sign < INT_MIN || str[i] != '\0')
 		(*error) = 1;
-	return (number * sign);
+	return ((long)number * sign);
 }

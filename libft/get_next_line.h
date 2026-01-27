@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cel-hajj <cel-hajj@student.42belgium.be    +#+  +:+       +#+        */
+/*   By: cel-hajj <cel-hajj@student.42belgium.be>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/03 23:00:07 by cel-hajj          #+#    #+#             */
-/*   Updated: 2026/01/27 11:11:35 by cel-hajj         ###   ########.fr       */
+/*   Updated: 2026/01/27 15:01:58 by cel-hajj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@
 
 # include <unistd.h>
 # include <stdlib.h>
-# include <limits.h>
 
 /* ************************** */
 /* Buffer Set-Up and Handling */
@@ -27,6 +26,16 @@
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
+# endif
+
+# ifdef BUFFER_SIZE
+#  if BUFFER_SIZE < 0
+#   undef BUFFER_SIZE
+#   define BUFFER_SIZE 42
+#  elif BUFFER_SIZE > 8000000
+#   undef BUFFER_SIZE
+#   define BUFFER_SIZE 1000000
+#  endif
 # endif
 
 /* ********* */

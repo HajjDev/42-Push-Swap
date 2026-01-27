@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   checker_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cel-hajj <cel-hajj@student.42belgium.be    +#+  +:+       +#+        */
+/*   By: cel-hajj <cel-hajj@student.42belgium.be>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 11:14:58 by cel-hajj          #+#    #+#             */
-/*   Updated: 2026/01/27 12:33:45 by cel-hajj         ###   ########.fr       */
+/*   Updated: 2026/01/27 16:35:23 by cel-hajj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,20 @@ static int	perform_check(t_stack **stack_a, t_stack **stack_b, t_list *ops)
 	return (checker_free(stack_a, stack_b, ops, 0));
 }
 
+static int	added_to_list(t_list **operations, char *current_op)
+{
+	t_list	*element_to_add;
+
+	element_to_add = ft_lstnew(current_op);
+	if (!element_to_add)
+	{
+		free(current_op);
+		return (0);
+	}
+	ft_lstadd_back(operations, element_to_add);
+	return (1);
+}
+
 int	main(int argc, char **argv)
 {
 	t_stack	*stack_a;
@@ -81,7 +95,8 @@ int	main(int argc, char **argv)
 		current_op = get_next_line(0);
 		while (current_op)
 		{
-			ft_lstadd_back(&operations, ft_lstnew(current_op));
+			if (!added_to_list(&operations, current_op))
+				return (checker_free(&stack_a, &stack_b, operations, 1));
 			current_op = get_next_line(0);
 		}
 		return (perform_check(&stack_a, &stack_b, operations));

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cel-hajj <cel-hajj@student.42belgium.be    +#+  +:+       +#+        */
+/*   By: cel-hajj <cel-hajj@student.42belgium.be>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/25 21:51:09 by cel-hajj          #+#    #+#             */
-/*   Updated: 2026/01/27 00:34:02 by cel-hajj         ###   ########.fr       */
+/*   Updated: 2026/01/27 16:11:20 by cel-hajj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,10 +72,18 @@ static void	greedy_sort(t_stack **stack_a, t_stack **stack_b)
 
 void	push_swap(t_stack **stack_a, t_stack **stack_b)
 {
-	if (get_stack_size(*stack_a) == 2)
+	if (get_stack_size(*stack_a) == 1)
+	{
+		free_stack(stack_a);
+		free_stack(stack_b);
+	}
+	else if (get_stack_size(*stack_a) == 2)
 		sort_two(stack_a);
 	else if (get_stack_size(*stack_a) == 3)
 		sort_three(stack_a);
 	else
-		greedy_sort(stack_a, stack_b);
+	{
+		if (!is_stack_sorted(stack_a))
+			greedy_sort(stack_a, stack_b);
+	}
 }
